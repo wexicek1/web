@@ -1,0 +1,155 @@
+/* Basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: none; /* hide default cursor */
+}
+
+header {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px #fff;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  transition: transform 0.3s;
+  cursor: pointer;
+  margin: 1rem auto;
+  max-width: 300px;
+}
+.profile-card:hover {
+  transform: translateX(20px);
+}
+.profile-card .avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+.profile-card .profile-info h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.profile-card .profile-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+#audio-control {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+}
+
+main {
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: rgba(32,34,37,0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(5px);
+}
+
+.features ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.features li {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+}
+
+.cta .button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.cta .button:hover {
+  background: #ddd;
+  transform: scale(1.1);
+}
+
+footer {
+  margin-top: auto;
+  padding: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* custom cursor */
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate3d(0,0,0);
+  transition: transform 0.1s ease-out;
+  mix-blend-mode: difference;
+}
+
+/* snowfall canvas sits underneath everything */
+#snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* simple animation keyframes */
+@keyframes glow {
+  from { text-shadow: 0 0 5px #fff; }
+  to   { text-shadow: 0 0 20px #fff; }
+}

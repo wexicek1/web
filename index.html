@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angel Services</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <header>
+    <h1>🛡️ 𝖠𝗇𝗀𝖾𝗅 𝗌𝖾𝗋�𝗏𝗂𝖼𝖾𝗌 🛡️</h1>
+  </header>
+  <!-- background audio -->
+  <audio id="bg-audio" src="peaceful.mp3" loop autoplay muted></audio> <!-- user can unmute -->
+  <button id="audio-control" aria-label="toggle music">🔈</button>
+  <!-- profile hover card -->
+  <div class="profile-card">
+    <img class="avatar" src="avatar.png" alt="Profile" />
+    <div class="profile-info">
+      <h2>wexicek</h2>
+      <p>chicago</p>
+    </div>
+  </div>
+  <!-- custom cursor element -->
+  <div id="cursor"></div>
+  <main>
+    <div class="card">
+      <section class="intro">
+      <p>Looking for 🔥 FREE FiveM packs?<br />
+      Want exclusive giveaways 🎁 and a tight-knit community? 💯</p>
+    </section>
+    <section class="features">
+      <ul>
+        <li>📦 Many FREE packs</li>
+        <li>🖌️ Graphic design</li>
+        <li>💸 Everything FREE - no paywall</li>
+        <li>🤝 Collaboration? Our doors are open!</li>
+      </ul>
+    </section>
+    <section class="cta">
+      <p>🔗 Join here:</p>
+      <a class="button" href="https://discord.gg/TmKTjRQXhA" target="_blank">Discord Server</a>
+    </section>
+  </div> <!-- /.card -->
+  </main>
+  <footer>
+    <p>&copy; 2026 Angel Services</p>
+  </footer>
+
+  <script>
+    // custom cursor follow animation
+    const cursor = document.getElementById('cursor');
+    let pos = { x: window.innerWidth/2, y: window.innerHeight/2 };
+    let mouse = { x: pos.x, y: pos.y };
+    document.addEventListener('mousemove', e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    function animate() {
+      pos.x += (mouse.x - pos.x) * 0.16;
+      pos.y += (mouse.y - pos.y) * 0.16;
+      cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // snowfall effect
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    let flakes = [];
+    function initFlakes() {
+      for (let i = 0; i < 200; i++) {
+        flakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 3 + 1,
+          d: Math.random() * 1
+n        });
+      }
+    }
+    function drawFlakes() {
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      for (let i = 0; i < flakes.length; i++) {
+        let f = flakes[i];
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI*2, true);
+      }
+      ctx.fill();
+      moveFlakes();
+    }
+    let angle = 0;
+    function moveFlakes() {
+      angle += 0.01;
+      for (let i = 0; i < flakes.length; i++) {
+        let f = flakes[i];
+        f.y += Math.cos(angle + f.d) + 1 + f.r/2;
+        f.x += Math.sin(angle) * 2;
+        if (f.x > W+5 || f.x < -5 || f.y > H) {
+          f.x = Math.random() * W;
+          f.y = -10;
+        }
+      }
+    }
+    function snowLoop() {
+      drawFlakes();
+      requestAnimationFrame(snowLoop);
+    }
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+    initFlakes();
+    snowLoop();
+
+    // audio toggle
+    const audio = document.getElementById('bg-audio');
+    const control = document.getElementById('audio-control');
+    control.addEventListener('click', () => {
+      if (audio.muted) {
+        audio.muted = false;
+        control.textContent = '🔊';
+      } else {
+        audio.muted = true;
+        control.textContent = '🔈';
+      }
+    });
+  </script>
+</body>
+</html>
